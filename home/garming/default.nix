@@ -19,7 +19,10 @@ _: {
       };
       shell = {
         bash.enable = true;
-        zsh.enable = true;
+        zsh = {
+          enable = true;
+          theme = "blue-bureau";
+        };
       };
     };
 
