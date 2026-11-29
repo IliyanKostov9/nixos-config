@@ -35,22 +35,13 @@ in {
       fi
     '';
 
-    services.openvpn.servers = {
-      personalVPN = {
-        config = ''
-          config ${ovpn-path}
-          auth-user-pass ${config.sops.templates."ovpn-auth".path}
-        '';
-        updateResolvConf = false; # NOTE: set to false for pi-hole DNS use
-        autoStart = cfg.autoStart;
-        up = ''
-          (sleep 3; ${pkgs.procps}/bin/pkill -RTMIN+8 waybar;
-           sleep 7; ${pkgs.procps}/bin/pkill -RTMIN+8 waybar) >/dev/null 2>&1 &
-        '';
-        down = ''
-          (sleep 2; ${pkgs.procps}/bin/pkill -RTMIN+8 waybar) >/dev/null 2>&1 &
-        '';
-      };
+    services.openvpn.servers.personalVPN = {
+      config = ''
+        config ${ovpn-path}
+        auth-user-pass ${config.sops.templates."ovpn-auth".path}
+      '';
+      updateResolvConf = false; # NOTE: set to false for pi-hole DNS use
+      autoStart = cfg.autoStart;
     };
   };
 }
