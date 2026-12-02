@@ -15,11 +15,10 @@ in {
   programs.rofi = {
     enable = true;
     theme = "dmenu";
-    # android_notification
-    font = "${config.modules.preferences.fonts.name}NerdFontMono-Regular";
-    location = "center";
-    terminal = "${pkgs.${terminal}}/bin/${terminal}";
-    extraConfig = {
+    settings = {
+      font = "${config.modules.preferences.fonts.name}NerdFontMono-Regular";
+      location = "center";
+      terminal = "${pkgs.${terminal}}/bin/${terminal}";
       show-icons = false;
       modi = "drun,run";
     };

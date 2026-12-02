@@ -34,7 +34,6 @@ in {
       cheese # photo booth
       # seahorse # password manager
       # file-roller # archive manager
-      gnome-photos
       gnome-screenshot
       gnome-system-monitor
       # gnome-weather

@@ -1,5 +1,5 @@
 HDD_PART := /dev/sdb1
-NIXOS_VERSION ?= 26.05
+NIXOS_VERSION ?= 26.11
 
 ##########################
 # TARGET
