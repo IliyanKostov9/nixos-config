@@ -26,6 +26,7 @@ in {
     homeDirectory = "/home/${username}";
     inherit username stateVersion;
     pointerCursor = {
+      enable = true;
       gtk.enable = true;
       name = "DMZ-Black";
       package = pkgs.vanilla-dmz;

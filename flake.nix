@@ -2,14 +2,14 @@
   description = "Iliyan K's NixOS config";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     devenv.url = "github:cachix/devenv";
     nur.url = "github:nix-community/NUR";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database = {
@@ -22,7 +22,7 @@
     };
     flake-parts.url = "github:hercules-ci/flake-parts";
     sops-nix.url = "github:Mic92/sops-nix";
-    mousetouch.url = "github:Devace-93/mousetouch/v0.1.10";
+    mousetouch.url = "github:Devace-93/mousetouch/v0.1.16";
   };
 
   outputs = {
