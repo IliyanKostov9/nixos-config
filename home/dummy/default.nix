@@ -3,7 +3,7 @@
     ../../programs/user
   ];
   config.modules = {
-    preferences.fonts.name = "0xProto";
+    preferences.fonts.name = "GoogleSansCode Nerd Font";
     api.postman.enable = true;
 
     browsers = {

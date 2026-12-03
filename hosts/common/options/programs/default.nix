@@ -1,8 +1,11 @@
 {pkgs, ...}: {
   fonts.packages = with pkgs.nerd-fonts; [
-    _0xproto
-    fira-code
+    googlesanscode
   ];
+  fonts.fontconfig.defaultFonts = {
+    sansSerif = ["GoogleSansCode Nerd Font Propo"];
+    monospace = ["GoogleSansCode Nerd Font Mono"];
+  };
 
   programs = {
     zsh.enable = true;

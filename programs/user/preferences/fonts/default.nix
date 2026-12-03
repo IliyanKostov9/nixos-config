@@ -1,13 +1,10 @@
-{
-  lib,
-  ...
-}:
+{lib, ...}:
 with lib;
 with lib.types; {
   options.modules.preferences.fonts = {
     name = mkOption {
       type = str;
-      default = "0xProto";
+      default = "GoogleSansCode Nerd Font";
       description = lib.mkDoc ''
         Nerd font for the terminal and apps
       '';
@@ -28,7 +25,7 @@ with lib.types; {
 
     family = mkOption {
       type = str;
-      default = "0xProto Nerd Font";
+      default = "GoogleSansCode Nerd Font";
       description = mkDoc ''
         Font family
       '';
@@ -36,7 +33,7 @@ with lib.types; {
 
     family-bold = mkOption {
       type = str;
-      default = "0xProto Nerd Font Mono";
+      default = "GoogleSansCode Nerd Font";
       description = mkDoc ''
         Bold font family
       '';
