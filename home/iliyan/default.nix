@@ -30,7 +30,7 @@ in {
     };
 
     preferences.fonts = {
-      name = "0xProto";
+      name = "GoogleSansCode Nerd Font";
       size = 17;
     };
 
