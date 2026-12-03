@@ -1,7 +1,8 @@
 _: {
   # pkill picom && picom -b
   services.picom = {
-    enable = true;
+    # NOTE: Disable for Wayland, enable for X11
+    enable = false;
     settings = {
       backend = "glx";
       active-opacity = 1.0;

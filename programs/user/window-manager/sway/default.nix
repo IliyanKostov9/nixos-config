@@ -76,7 +76,7 @@ in {
   config = mkIf cfg.enable {
     wayland.windowManager.sway = {
       enable = true;
-      systemd.enable = false; # NOTE: Disable to prevent flickering issues (showing a small black rectangle in the middle of screen)
+      systemd.enable = true;
       swaynag.enable = true;
       wrapperFeatures.gtk = true;
       extraOptions = ["--unsupported-gpu"];
@@ -226,10 +226,6 @@ in {
             mode 2560x1600@165Hz
           }
 
-           # output HDMI-A-1 {
-           #   scale 1.0
-           #   mode 2560x1440@60Hz
-           # }
           output HDMI-A-1 {
               scale 1.0
               mode 1920x1080@165.003006Hz
@@ -244,38 +240,25 @@ in {
             xkb_layout us
           }
 
-          # FIX: file picker issue in browsers
-          exec ${pkgs.dbus}/bin/dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP
-
           # Enable border color
-          # for_window [class="^.*"] border pixel 2
           for_window [class="blueman-manager"] floating enable
           for_window [class="copyq"] focus
 
           # Wallpaper
           exec swaybg -i /etc/nixos/.background-image.jpg -m fill
 
-          exec_always dex --autostart --environment sway
           exec_always swaymsg workspace 1
           exec_always xss-lock --transfer-sleep-lock -- i3lock --nofork
 
           # Autostart
           exec copyq
           exec viber
+          exec whatsapp
           exec mousetouch run
 
-          # NOTE: Run it only once
-          # copyq config disable_tray true
-
-          # NOTE: Needed because systemd.enable = false causes waybar not to autostart
-          exec waybar
-          exec blueman-applet
-          exec whatsapp
-
-          # GoogleNest 2
-          exec sh -c 'sleep 2 && echo "connect AC:67:84:2B:40:00" | bluetoothctl'
-
           exec swaymsg output HDMI-A-1
+          # GoogleNest 2
+          exec sh -c 'sleep 3 && echo "connect AC:67:84:2B:40:00" | bluetoothctl'
         ''
         + (
           if !cfg.enable-laptop-display
