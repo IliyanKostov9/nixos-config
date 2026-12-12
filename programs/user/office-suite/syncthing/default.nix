@@ -25,9 +25,9 @@ in {
             name = "pi";
             autoAcceptFolders = false;
           };
-          pixel7 = {
-            id = "44PHGHN-QVFVQOJ-E3V77A5-6OT5ZIL-SWPRC4U-73EAP5D-S4LDTQ6-JIFZVAK";
-            name = "Pixel7";
+          pixel10 = {
+            id = "7EURAZ3-7KIN3AX-YFOZ3WW-EUHF67U-DVT4JW5-KETJUG4-VEBYTMA-PKFJNQB";
+            name = "Pixel10";
             autoAcceptFolders = false;
           };
         };
@@ -39,7 +39,7 @@ in {
             type = "sendonly";
             devices = [
               "pi"
-              "pixel7"
+              "pixel10"
             ];
           };
 
@@ -50,7 +50,7 @@ in {
             type = "sendreceive";
             versioning = versioningTrashNoCleanup;
             devices = [
-              "pixel7"
+              "pixel10"
             ];
           };
           temp = {
@@ -59,7 +59,7 @@ in {
             path = "${syncthingRootDir}/temp";
             type = "sendreceive";
             devices = [
-              "pixel7"
+              "pixel10"
             ];
           };
           Wallpapers = {
@@ -68,7 +68,7 @@ in {
             path = "${syncthingRootDir}/Wallpapers";
             type = "sendreceive";
             devices = [
-              "pixel7"
+              "pixel10"
             ];
           };
           Documents = {
@@ -86,7 +86,7 @@ in {
             path = "${syncthingRootDir}/Music";
             type = "sendonly";
             devices = [
-              "pixel7"
+              "pixel10"
             ];
           };
 
@@ -97,7 +97,7 @@ in {
             type = "receiveonly";
             versioning = versioningTrashNoCleanup;
             devices = [
-              "pixel7"
+              "pixel10"
             ];
           };
           PicturesWorkReceivePixels = {
@@ -107,7 +107,7 @@ in {
             versioning = versioningTrashNoCleanup;
             type = "receiveonly";
             devices = [
-              "pixel7"
+              "pixel10"
             ];
           };
           NatureReceivePixels = {
@@ -117,7 +117,7 @@ in {
             type = "receiveonly";
             versioning = versioningTrashNoCleanup;
             devices = [
-              "pixel7"
+              "pixel10"
             ];
           };
 
