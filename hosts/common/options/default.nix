@@ -1,19 +1,12 @@
 _: {
   imports = [
-    ./modules
-    ./desktopManager
+    ./boot
+    ./firmware
     ./garbage-collect
-    ./nixpkgs
-    ./blueman
-    ./env-vars
-    ./ssh
-    ./users
-    ./virtualisation
-    ./programs
-    ./cups
+    ./keyboard
     ./locale
+    ./modules
     ./networking
-    ./pipewire
-    ./security
+    ./power-saver
   ];
 }

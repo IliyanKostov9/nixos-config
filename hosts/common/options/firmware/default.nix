@@ -3,7 +3,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.hardware.firmware;
 in {
   options.modules.hardware.firmware = {

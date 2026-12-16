@@ -24,12 +24,6 @@ in {
           CPU_MAX_PERF_ON_AC = mkForce 100;
         };
       };
-      logind.settings.Login = {
-        HandlePowerKey = "suspend";
-        HandleLidSwitch = "suspend";
-        HandleLidSwitchExternalPower = "suspend";
-        HandleLidSwitchDocked = "ignore"; # NOTE: Do not put the laptop in sleep when the lid is closed only if it's connected to an external monitor
-      };
     };
   };
 }

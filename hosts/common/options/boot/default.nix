@@ -7,7 +7,8 @@
   ...
 }:
 with lib;
-with lib.trivial; let
+with lib.trivial;
+let
   cfg = config.modules.hardware.boot;
   gpu = host_attr.gpu or "";
 in {

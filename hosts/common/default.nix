@@ -1,7 +1,7 @@
 _: {
   imports = [
-    ./hardware
     ./options
+    ./system
     ../../programs/system
     ../../secrets/system
   ];

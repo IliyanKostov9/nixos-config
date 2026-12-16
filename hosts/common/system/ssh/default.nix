@@ -6,7 +6,6 @@
       ./known_hosts
     ];
     extraConfig = ''
-
       Host github.com
       IdentityFile ~/.ssh/id_github_personal
 

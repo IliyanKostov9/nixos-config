@@ -13,7 +13,7 @@ _: {
         extraLayouts.bgd = {
           description = "Bulgarian Dvorak";
           languages = ["bul"];
-          symbolsFile = ../../options/xkb/dvorak/bgd;
+          symbolsFile = ../../options/keyboard/layouts/dvorak/bgd;
         };
       };
     };
