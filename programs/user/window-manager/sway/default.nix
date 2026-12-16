@@ -104,29 +104,29 @@ in {
             "${alt}+v" = "exec --no-startup-id copyq toggle";
 
             # Keyboard layout
-            "${mod}+space" = "exec swaymsg input '*' xkb_layout us";
-            "${mod}+q" = "exec swaymsg input type:keyboard xkb_variant us";
-            "${mod}+b" = "exec swaymsg input '*' xkb_layout bgd";
-            "${mod}+g" = "exec swaymsg input '*' xkb_layout de";
-            "${mod}+c" = "exec swaymsg input '*' xkb_layout fr";
+            "${mod}+space" = "input '*' xkb_layout us";
+            "${mod}+q" = "input type:keyboard xkb_variant us";
+            "${mod}+b" = "input '*' xkb_layout bgd";
+            "${mod}+g" = "input '*' xkb_layout de";
+            "${mod}+c" = "input '*' xkb_layout fr";
 
             # PC
             "${mod}+${alt}+Page_Down" = "exec shutdown -h now";
             "${mod}+${alt}+Page_Up" = "exec reboot";
             "${mod}+${alt}+End" = "exec systemctl suspend";
-            "${mod}+${alt}+Home" = "exec swaymsg exit";
+            "${mod}+${alt}+Home" = " exit";
             "${mod}+${alt}+period" = "output eDP-2 enable; output HDMI-A-1 disable";
             "${mod}+${alt}+comma" = "output HDMI-A-1 enable; output eDP-2 disable";
 
             ## Audio
             ### Pipewire
-            "${mod}+${alt}+equal" = "exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ '5%+'";
-            "${mod}+${alt}+minus" = "exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ '5%-'";
-            "${mod}+${alt}+m" = "exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+            "${mod}+${alt}+equal" = "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ '5%+'";
+            "${mod}+${alt}+minus" = "exec wpctl set-volume @DEFAULT_AUDIO_SINK@ '5%-'";
+            "${mod}+${alt}+m" = "exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
 
             "${mod}+Return" = "exec ${terminal}";
             "${mod}+${shift}+q" = "kill";
-            "${mod}+d" = "exec ${pkgs.wofi}/bin/wofi --show drun --allow-images --sort-order fzf --term ${terminal} --hide-scroll";
+            "${mod}+d" = "exec ${pkgs.wofi}/bin/wofi --show drun --allow-images --matching fzf --term ${terminal} --hide-scroll";
 
             # change focus
             "${mod}+h" = "focus left";
@@ -184,7 +184,7 @@ in {
             "${mod}+${shift}+9" = "move container to workspace number 9";
             "${mod}+${shift}+0" = "move container to workspace number 10";
 
-            "${mod}+${shift}+r" = "exec swaymsg reload";
+            "${mod}+${shift}+r" = "reload";
 
             # Resize
             "${mod}+${alt}+h" = "resize shrink width 10 px or 10 ppt";
@@ -247,10 +247,9 @@ in {
           for_window [class="copyq"] focus
 
           # Wallpaper
-          exec swaybg -i /etc/nixos/.background-image.jpg -m fill
+          output * bg ${../../../../.background-image.jpg} fill
 
           exec_always swaymsg workspace 1
-          exec_always xss-lock --transfer-sleep-lock -- i3lock --nofork
 
           # Autostart
           exec copyq
@@ -258,19 +257,19 @@ in {
           exec whatsapp
           exec mousetouch run
 
-          exec swaymsg output HDMI-A-1
+          output HDMI-A-1 enable
           # GoogleNest 2
-          exec sh -c 'sleep 3 && echo "connect AC:67:84:2B:40:00" | bluetoothctl'
+          exec sleep 3 && bluetoothctl connect AC:67:84:2B:40:00
         ''
         + (
           if !cfg.enable-laptop-display
-          then "exec swaymsg output eDP-1 disable\nexec swaymsg output eDP-2 disable"
+          then "output eDP-1 disable\nexec swaymsg output eDP-2 disable"
           else ""
         )
         + (
           if cfg.enable-trackpad
           then ""
-          else "exec_always swaymsg input '1267:12926:ELAN06FA:00_04F3:327E_Touchpad' events disabled"
+          else "swaymsg input '1267:12926:ELAN06FA:00_04F3:327E_Touchpad' events disabled"
         );
     };
 
