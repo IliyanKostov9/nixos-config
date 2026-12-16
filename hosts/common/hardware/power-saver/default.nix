@@ -3,7 +3,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.hardware.power-saver;
 in {
   options.modules.hardware.power-saver = {enable = mkEnableOption "power-saver ";};
@@ -22,6 +23,12 @@ in {
           CPU_BOOST_ON_AC = 0;
           CPU_MAX_PERF_ON_AC = mkForce 100;
         };
+      };
+      logind.settings.Login = {
+        HandlePowerKey = "suspend";
+        HandleLidSwitch = "suspend";
+        HandleLidSwitchExternalPower = "suspend";
+        HandleLidSwitchDocked = "ignore"; # NOTE: Do not put the laptop in sleep when the lid is closed only if it's connected to an external monitor
       };
     };
   };

@@ -5,7 +5,8 @@
   ...
 }:
 with lib;
-with lib.types; let
+with lib.types;
+let
   terminal = config.modules.dev.emulator.default;
   cfg = config.modules.window-manager.sway;
   key-mappings = {
@@ -112,9 +113,10 @@ in {
             # PC
             "${mod}+${alt}+Page_Down" = "exec shutdown -h now";
             "${mod}+${alt}+Page_Up" = "exec reboot";
-            "${mod}+${alt}+End" = "exec swaymsg exit";
-            "${mod}+${alt}+Home" = "exec systemctl suspend";
-            "${mod}+${alt}+s" = "exec swaymsg output eDP-2 enable && exec swaymsg output HDMI-A-1 disable";
+            "${mod}+${alt}+End" = "exec systemctl suspend";
+            "${mod}+${alt}+Home" = "exec swaymsg exit";
+            "${mod}+${alt}+period" = "output eDP-2 enable; output HDMI-A-1 disable";
+            "${mod}+${alt}+comma" = "output HDMI-A-1 enable; output eDP-2 disable";
 
             ## Audio
             ### Pipewire
