@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.desktop-settings.audio.pulse-audio;
+with lib;
+let
+  cfg = config.modules.programs.desktop-settings.audio.pulse-audio;
 in {
-  options.modules.desktop-settings.audio.pulse-audio = {enable = mkEnableOption "pulse-audio";};
+  options.modules.programs.desktop-settings.audio.pulse-audio = {enable = mkEnableOption "pulse-audio";};
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [

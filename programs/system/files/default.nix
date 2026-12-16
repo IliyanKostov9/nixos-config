@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.files;
+with lib;
+let
+  cfg = config.modules.programs.files;
 in {
-  options.modules.files = {enable = mkEnableOption "files";};
+  options.modules.programs.files = {enable = mkEnableOption "files";};
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [

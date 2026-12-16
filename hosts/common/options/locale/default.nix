@@ -3,10 +3,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.options.locale;
+with lib;
+let
+  cfg = config.modules.hosts.common.locale;
 in {
-  options.modules.options.locale = {
+  options.modules.hosts.common.locale = {
     timeZone = mkOption {
       type = types.str;
       default = "Europe/Sofia";

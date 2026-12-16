@@ -5,8 +5,9 @@
   host_attr,
   ...
 }:
-with lib; let
-  cfg = config.modules.nvidia;
+with lib;
+let
+  cfg = config.modules.hosts.common.gpu.nvidia;
   availableChannels = ["stable" "beta"];
   isNvidiaEnabled =
     host_attr.gpu
@@ -18,7 +19,7 @@ in {
     ./prime
   ];
 
-  options.modules.nvidia = {
+  options.modules.hosts.common.gpu.nvidia = {
     openSource = mkOption {
       type = types.bool;
       default = true;

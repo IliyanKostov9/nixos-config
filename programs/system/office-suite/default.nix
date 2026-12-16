@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.office-suite;
+with lib;
+let
+  cfg = config.modules.programs.office-suite;
 in {
-  options.modules.office-suite = {enable = mkEnableOption "office-suite";};
+  options.modules.programs.office-suite = {enable = mkEnableOption "office-suite";};
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [

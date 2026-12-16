@@ -5,12 +5,13 @@
   ...
 }:
 with lib;
-with lib.types; let
+with lib.types;
+let
   inherit (config.sops) secrets;
-  cfg = config.modules.vpn.openvpn;
+  cfg = config.modules.programs.vpn.openvpn;
   ovpn-path = "/var/lib/openvpn/personalVPN.ovpn";
 in {
-  options.modules.vpn.openvpn = {
+  options.modules.programs.vpn.openvpn = {
     enable = mkOption {
       type = bool;
       default = false;

@@ -6,9 +6,9 @@
 }:
 with lib;
 let
-  cfg = config.modules.hardware.keyboard;
+  cfg = config.modules.hosts.common.keyboard;
 in {
-  options.modules.hardware.keyboard = {
+  options.modules.hosts.common.keyboard = {
     console = mkOption {
       type = types.str;
       default = "dvorak";

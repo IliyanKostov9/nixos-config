@@ -4,10 +4,11 @@
   ...
 }:
 with lib;
-with lib.types; let
-  cfg = config.modules.dev.keyd;
+with lib.types;
+let
+  cfg = config.modules.programs.dev.keyd;
 in {
-  options.modules.dev.keyd = {
+  options.modules.programs.dev.keyd = {
     enable = mkOption {
       type = bool;
       default = false;

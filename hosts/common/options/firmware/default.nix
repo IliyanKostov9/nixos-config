@@ -5,9 +5,9 @@
 }:
 with lib;
 let
-  cfg = config.modules.hardware.firmware;
+  cfg = config.modules.hosts.common.firmware;
 in {
-  options.modules.hardware.firmware = {
+  options.modules.hosts.common.firmware = {
     # NOTE: Maybe move this to laptop's specific module?
     disableTouchpad = mkOption {
       type = types.bool;

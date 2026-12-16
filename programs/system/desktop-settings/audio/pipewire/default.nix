@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.desktop-settings.audio.pipewire;
+with lib;
+let
+  cfg = config.modules.programs.desktop-settings.audio.pipewire;
 in {
-  options.modules.desktop-settings.audio.pipewire = {enable = mkEnableOption "pipewire";};
+  options.modules.programs.desktop-settings.audio.pipewire = {enable = mkEnableOption "pipewire";};
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [

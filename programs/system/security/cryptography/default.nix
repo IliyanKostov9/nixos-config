@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.security.cryptography;
+with lib;
+let
+  cfg = config.modules.programs.security.cryptography;
 in {
-  options.modules.security.cryptography = {enable = mkEnableOption "cryptography";};
+  options.modules.programs.security.cryptography = {enable = mkEnableOption "cryptography";};
 
   config = mkIf cfg.enable {
     environment = {

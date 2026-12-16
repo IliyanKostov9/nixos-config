@@ -9,14 +9,14 @@
 with lib;
 with lib.trivial;
 let
-  cfg = config.modules.hardware.boot;
+  cfg = config.modules.hosts.common.boot;
   gpu = host_attr.gpu or "";
 in {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  options.modules.hardware.boot = {
+  options.modules.hosts.common.boot = {
     kernel = mkOption {
       type = types.str;
       default = "latest";

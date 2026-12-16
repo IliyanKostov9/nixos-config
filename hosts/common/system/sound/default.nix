@@ -1,4 +1,4 @@
-_: {
+{pkgs, ...}: {
   # NOTE: Adds button control from the bluetooth device to the pc
   systemd.user.services.mpris-proxy = {
     description = "Mpris proxy";

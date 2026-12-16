@@ -4,10 +4,11 @@
   ...
 }:
 with lib;
-with lib.types; let
-  cfg = config.modules.window-manager.i3wm;
+with lib.types;
+let
+  cfg = config.modules.programs.window-manager.i3wm;
 in {
-  options.modules.window-manager.i3wm = {
+  options.modules.programs.window-manager.i3wm = {
     enable = mkOption {
       type = bool;
       default = false;

@@ -11,7 +11,6 @@ _: {
     ./security
     ./sound
     ./ssh
-    ./users
     ./virtualisation
   ];
 }

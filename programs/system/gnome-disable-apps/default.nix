@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.gnome-disable-apps;
+with lib;
+let
+  cfg = config.modules.programs.gnome-disable-apps;
 in {
-  options.modules.gnome-disable-apps = {enable = mkEnableOption "gnome-disable-default-apps";};
+  options.modules.programs.gnome-disable-apps = {enable = mkEnableOption "gnome-disable-default-apps";};
 
   config = mkIf cfg.enable {
     environment.gnome.excludePackages = with pkgs; [

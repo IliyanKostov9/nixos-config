@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.downloader.curl;
+with lib;
+let
+  cfg = config.modules.programs.downloader.curl;
 in {
-  options.modules.downloader.curl = {enable = mkEnableOption "curl";};
+  options.modules.programs.downloader.curl = {enable = mkEnableOption "curl";};
 
   config = mkIf cfg.enable {
     environment.systemPackages = [

@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.downloader.wget;
+with lib;
+let
+  cfg = config.modules.programs.downloader.wget;
 in {
-  options.modules.downloader.wget = {enable = mkEnableOption "wget";};
+  options.modules.programs.downloader.wget = {enable = mkEnableOption "wget";};
 
   config = mkIf cfg.enable {
     environment.systemPackages = [

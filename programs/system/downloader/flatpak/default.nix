@@ -3,10 +3,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.downloader.flatpak;
+with lib;
+let
+  cfg = config.modules.programs.downloader.flatpak;
 in {
-  options.modules.downloader.flatpak = {enable = mkEnableOption "flatpak";};
+  options.modules.programs.downloader.flatpak = {enable = mkEnableOption "flatpak";};
 
   config = mkIf cfg.enable {
     services.flatpak.enable = true;

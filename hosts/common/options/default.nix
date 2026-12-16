@@ -5,8 +5,9 @@ _: {
     ./garbage-collect
     ./keyboard
     ./locale
-    ./modules
     ./networking
+    ./nvidia
     ./power-saver
+    ./users
   ];
 }

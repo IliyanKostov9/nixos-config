@@ -4,13 +4,14 @@
   host_attr,
   ...
 }:
-with lib; let
-  cfg = config.modules.nvidia.prime;
+with lib;
+let
+  cfg = config.modules.hosts.common.gpu.nvidia.prime;
 
   isGpuAmdOrIntel = builtins.hasAttr "gpu" host_attr && elem host_attr.gpu ["amd" "intel"];
   hasThisGpu = gpu: builtins.hasAttr "gpu" host_attr && host_attr.gpu == gpu;
 in {
-  options.modules.nvidia.prime = {
+  options.modules.hosts.common.gpu.nvidia.prime = {
     enableSync = mkOption {
       type = types.bool;
       default = false;

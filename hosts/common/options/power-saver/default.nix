@@ -5,9 +5,9 @@
 }:
 with lib;
 let
-  cfg = config.modules.hardware.power-saver;
+  cfg = config.modules.hosts.common.power-saver;
 in {
-  options.modules.hardware.power-saver = {enable = mkEnableOption "power-saver ";};
+  options.modules.hosts.common.power-saver = {enable = mkEnableOption "power-saver ";};
 
   config = mkIf cfg.enable {
     networking.networkmanager.wifi.powersave = true; # NOTE: Auto turn the bluetooth on or off
