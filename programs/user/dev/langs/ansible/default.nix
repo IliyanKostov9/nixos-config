@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.langs.ansible;
+with lib;
+let
+  cfg = config.modules.programs.dev.langs.ansible;
 in {
-  options.modules.dev.langs.ansible = {enable = mkEnableOption "ansible";};
+  options.modules.programs.dev.langs.ansible = {enable = mkEnableOption "ansible";};
 
   config = mkIf cfg.enable {
     home.packages = [

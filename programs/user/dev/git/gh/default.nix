@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.git.gh;
+with lib;
+let
+  cfg = config.modules.programs.dev.git.gh;
 in {
-  options.modules.dev.git.gh = {enable = mkEnableOption "gh";};
+  options.modules.programs.dev.git.gh = {enable = mkEnableOption "gh";};
 
   config = mkIf cfg.enable {
     programs.gh = {

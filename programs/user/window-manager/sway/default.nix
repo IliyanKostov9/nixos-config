@@ -7,8 +7,8 @@
 with lib;
 with lib.types;
 let
-  terminal = config.modules.dev.emulator.default;
-  cfg = config.modules.window-manager.sway;
+  terminal = config.modules.programs.dev.emulator.default;
+  cfg = config.modules.programs.window-manager.sway;
   key-mappings = {
     key-name-prefix,
     value-name-prefix,
@@ -25,7 +25,7 @@ in {
     ../style/waybar
   ];
 
-  options.modules.window-manager.sway = {
+  options.modules.programs.window-manager.sway = {
     enable = mkOption {
       type = bool;
       default = false;
@@ -86,7 +86,7 @@ in {
         modifier = "Mod4";
         floating.modifier = "Mod4";
         fonts = {
-          names = ["${config.modules.preferences.fonts.name}NerdFontMono-Regular"];
+          names = ["${config.modules.programs.preferences.fonts.name}NerdFontMono-Regular"];
           style = "Bold Semi-Condensed";
           size = 7.0;
         };

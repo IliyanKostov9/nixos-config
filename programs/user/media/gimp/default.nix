@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.media.gimp;
+with lib;
+let
+  cfg = config.modules.programs.media.gimp;
 in {
-  options.modules.media.gimp = {enable = mkEnableOption "gimp";};
+  options.modules.programs.media.gimp = {enable = mkEnableOption "gimp";};
 
   config = mkIf cfg.enable {
     home.packages = [

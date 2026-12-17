@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.office-suite.drawio;
+with lib;
+let
+  cfg = config.modules.programs.office-suite.drawio;
 in {
-  options.modules.office-suite.drawio = {enable = mkEnableOption "drawio";};
+  options.modules.programs.office-suite.drawio = {enable = mkEnableOption "drawio";};
 
   config = mkIf cfg.enable {
     home.packages = [

@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.api.postman;
+with lib;
+let
+  cfg = config.modules.programs.api.postman;
 in {
-  options.modules.api.postman = {enable = mkEnableOption "postman";};
+  options.modules.programs.api.postman = {enable = mkEnableOption "postman";};
 
   config = mkIf cfg.enable {
     home.packages = [

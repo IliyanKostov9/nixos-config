@@ -5,10 +5,11 @@
   ...
 }:
 with lib;
-with lib.types; let
-  cfg = config.modules.dev.shell.bash;
+with lib.types;
+let
+  cfg = config.modules.programs.dev.shell.bash;
 in {
-  options.modules.dev.shell.bash = {
+  options.modules.programs.dev.shell.bash = {
     enable = mkOption {
       type = bool;
       default = false;

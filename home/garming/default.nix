@@ -3,7 +3,7 @@ _: {
     ../../programs/user
   ];
 
-  config.modules = {
+  config.modules.programs = {
     dev = {
       emulator = {
         default = "ghostty";

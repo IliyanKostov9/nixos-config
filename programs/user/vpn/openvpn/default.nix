@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.vpn.openvpn;
+with lib;
+let
+  cfg = config.modules.programs.vpn.openvpn;
 in {
-  options.modules.vpn.openvpn = {enable = mkEnableOption "openvpn";};
+  options.modules.programs.vpn.openvpn = {enable = mkEnableOption "openvpn";};
 
   config = mkIf cfg.enable {
     home.packages = [

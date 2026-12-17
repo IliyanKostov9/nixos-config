@@ -4,11 +4,12 @@
   ...
 }:
 with lib;
-with lib.types; let
-  cfg = config.modules.dev.emulator.ghostty;
-  inherit (config.modules.preferences) fonts;
+with lib.types;
+let
+  cfg = config.modules.programs.dev.emulator.ghostty;
+  inherit (config.modules.programs.preferences) fonts;
 in {
-  options.modules.dev.emulator.ghostty = {
+  options.modules.programs.dev.emulator.ghostty = {
     enable = mkOption {
       type = bool;
       default = false;

@@ -2,7 +2,7 @@
   imports = [
     ../../programs/user
   ];
-  config.modules = {
+  config.modules.programs = {
     preferences.fonts.name = "GoogleSansCode Nerd Font";
     api.postman.enable = true;
 

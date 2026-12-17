@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.browsers.microsoft-edge;
+with lib;
+let
+  cfg = config.modules.programs.browsers.microsoft-edge;
 in {
-  options.modules.browsers.microsoft-edge = {enable = mkEnableOption "microsoft-edge";};
+  options.modules.programs.browsers.microsoft-edge = {enable = mkEnableOption "microsoft-edge";};
 
   config = mkIf cfg.enable {
     home.packages = [

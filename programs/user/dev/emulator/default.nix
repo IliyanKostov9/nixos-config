@@ -1,8 +1,5 @@
-{
-  lib,
-  ...
-}: {
-  options.modules.dev.emulator = {
+{lib, ...}: {
+  options.modules.programs.dev.emulator = {
     default = lib.mkOption {
       type = lib.types.str;
       default = "ghostty";

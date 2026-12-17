@@ -4,10 +4,11 @@
   ...
 }:
 with lib;
-with lib.types; let
-  cfg = config.modules.dev.git.git;
+with lib.types;
+let
+  cfg = config.modules.programs.dev.git.git;
 in {
-  options.modules.dev.git.git = {
+  options.modules.programs.dev.git.git = {
     enable = mkEnableOption "git";
 
     userName = mkOption {

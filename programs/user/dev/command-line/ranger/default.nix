@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.command-line.ranger;
+with lib;
+let
+  cfg = config.modules.programs.dev.command-line.ranger;
 in {
-  options.modules.dev.command-line.ranger = {enable = mkEnableOption "ranger";};
+  options.modules.programs.dev.command-line.ranger = {enable = mkEnableOption "ranger";};
 
   config = mkIf cfg.enable {
     home.packages = [

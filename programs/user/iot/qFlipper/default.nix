@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.iot.qFlipper;
+with lib;
+let
+  cfg = config.modules.programs.iot.qFlipper;
 in {
-  options.modules.iot.qFlipper = {enable = mkEnableOption "qFlipper";};
+  options.modules.programs.iot.qFlipper = {enable = mkEnableOption "qFlipper";};
   # NOTE: To enable it use the following commands:
   # nix-shell -p xhost
   # xhost +SI:localuser:root

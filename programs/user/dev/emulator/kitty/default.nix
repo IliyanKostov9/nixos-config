@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.emulator.kitty;
+with lib;
+let
+  cfg = config.modules.programs.dev.emulator.kitty;
 in {
-  options.modules.dev.emulator.kitty = {enable = mkEnableOption "kitty";};
+  options.modules.programs.dev.emulator.kitty = {enable = mkEnableOption "kitty";};
 
   config = mkIf cfg.enable {
     home.packages = [
@@ -23,7 +24,7 @@ in {
 
       font = {
         size = 10;
-        name = "${config.modules.fonts.name} Nerd Font";
+        name = "${config.modules.programs.fonts.name} Nerd Font";
       };
       shellIntegration = {
         enableZshIntegration = true;

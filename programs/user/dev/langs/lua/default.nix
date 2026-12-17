@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.langs.lua;
+with lib;
+let
+  cfg = config.modules.programs.dev.langs.lua;
 in {
-  options.modules.dev.langs.lua = {enable = mkEnableOption "lua";};
+  options.modules.programs.dev.langs.lua = {enable = mkEnableOption "lua";};
 
   config = mkIf cfg.enable {
     home.packages = with pkgs; [

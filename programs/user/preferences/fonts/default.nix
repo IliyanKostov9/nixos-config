@@ -1,7 +1,7 @@
 {lib, ...}:
 with lib;
 with lib.types; {
-  options.modules.preferences.fonts = {
+  options.modules.programs.preferences.fonts = {
     name = mkOption {
       type = str;
       default = "GoogleSansCode Nerd Font";

@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.langs.terraform;
+with lib;
+let
+  cfg = config.modules.programs.dev.langs.terraform;
 in {
-  options.modules.dev.langs.terraform = {enable = mkEnableOption "terraform";};
+  options.modules.programs.dev.langs.terraform = {enable = mkEnableOption "terraform";};
 
   config = mkIf cfg.enable {
     home.packages = [

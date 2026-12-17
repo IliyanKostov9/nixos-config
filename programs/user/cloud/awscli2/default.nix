@@ -5,10 +5,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.cloud.awscli2;
+with lib;
+let
+  cfg = config.modules.programs.cloud.awscli2;
 in {
-  options.modules.cloud.awscli2 = {enable = mkEnableOption "awscli2";};
+  options.modules.programs.cloud.awscli2 = {enable = mkEnableOption "awscli2";};
 
   config = mkIf cfg.enable {
     home.packages = [

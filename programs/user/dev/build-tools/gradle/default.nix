@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.build-tools.gradle;
+with lib;
+let
+  cfg = config.modules.programs.dev.build-tools.gradle;
 in {
-  options.modules.dev.build-tools.gradle = {enable = mkEnableOption "gradle";};
+  options.modules.programs.dev.build-tools.gradle = {enable = mkEnableOption "gradle";};
 
   config = mkIf cfg.enable {
     home.packages = [

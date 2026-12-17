@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.rdp.vnc;
+with lib;
+let
+  cfg = config.modules.programs.rdp.vnc;
 in {
-  options.modules.rdp.vnc = {enable = mkEnableOption "vnc";};
+  options.modules.programs.rdp.vnc = {enable = mkEnableOption "vnc";};
 
   config = mkIf cfg.enable {
     home.packages = [

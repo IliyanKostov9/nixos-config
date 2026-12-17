@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.preferences.red-light;
+with lib;
+let
+  cfg = config.modules.programs.preferences.red-light;
 in {
-  options.modules.preferences.red-light = {enable = mkEnableOption "red-light";};
+  options.modules.programs.preferences.red-light = {enable = mkEnableOption "red-light";};
 
   config = mkIf cfg.enable {
     home.packages = with pkgs; [redshift];
