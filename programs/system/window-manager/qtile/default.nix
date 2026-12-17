@@ -5,10 +5,11 @@
   ...
 }:
 with lib;
-with lib.types; let
-  cfg = config.modules.window-manager.qtile;
+with lib.types;
+let
+  cfg = config.modules.programs.window-manager.qtile;
 in {
-  options.modules.window-manager.qtile = {
+  options.modules.programs.window-manager.qtile = {
     enable = mkOption {
       type = bool;
       default = false;

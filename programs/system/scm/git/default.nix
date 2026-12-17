@@ -3,10 +3,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.scm.git;
+with lib;
+let
+  cfg = config.modules.programs.scm.git;
 in {
-  options.modules.scm.git = {enable = mkEnableOption "git";};
+  options.modules.programs.scm.git = {enable = mkEnableOption "git";};
 
   config = mkIf cfg.enable {
     programs.git = {

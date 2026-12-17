@@ -3,11 +3,12 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.options.garbage-collect;
+with lib;
+let
+  cfg = config.modules.hosts.common.garbage-collect;
   availableDates = ["weekly" "monthly"];
 in {
-  options.modules.options.garbage-collect = {
+  options.modules.hosts.common.garbage-collect = {
     enable = mkOption {
       type = types.bool;
       default = true;

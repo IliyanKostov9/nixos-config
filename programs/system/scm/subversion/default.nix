@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.scm.subversion;
+with lib;
+let
+  cfg = config.modules.programs.scm.subversion;
 in {
-  options.modules.scm.subversion = {enable = mkEnableOption "subversion";};
+  options.modules.programs.scm.subversion = {enable = mkEnableOption "subversion";};
 
   config = mkIf cfg.enable {
     environment.systemPackages = [

@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.lib.nix-ld;
+with lib;
+let
+  cfg = config.modules.programs.lib.nix-ld;
 in {
-  options.modules.lib.nix-ld = {enable = mkEnableOption "nix-ld";};
+  options.modules.programs.lib.nix-ld = {enable = mkEnableOption "nix-ld";};
 
   config = mkIf cfg.enable {
     programs.nix-ld = {

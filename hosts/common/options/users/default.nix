@@ -1,11 +1,25 @@
 {
   pkgs,
   users,
+  lib,
+  config,
   ...
-}: let
-  defaultShell = "zsh";
+}:
+with lib;
+let
+  cfg = config.modules.hosts.common.users;
 in {
-  users = {
+  options.modules.hosts.common.users = {
+    defaultShell = mkOption {
+      type = types.str;
+      default = "zsh";
+      description = mkDoc ''
+        Default shell for users
+      '';
+    };
+  };
+
+  config.users = {
     # NOTE: REQUIRED: for initialHashedPassword
     mutableUsers = false;
     users =
@@ -13,7 +27,7 @@ in {
       (
         _: user-attr: {
           inherit (user-attr) isNormalUser description extraGroups initialHashedPassword createHome;
-          shell = pkgs.${defaultShell};
+          shell = pkgs.${cfg.defaultShell};
         }
       )
       users;

@@ -3,10 +3,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.editor.vim;
+with lib;
+let
+  cfg = config.modules.programs.dev.editor.vim;
 in {
-  options.modules.dev.editor.vim = {enable = mkEnableOption "vim";};
+  options.modules.programs.dev.editor.vim = {enable = mkEnableOption "vim";};
 
   config = mkIf cfg.enable {
     programs.vim = {

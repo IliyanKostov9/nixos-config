@@ -4,11 +4,12 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   host-name = host_attr.host-name or "baks";
-  cfg = config.modules.options.networking;
+  cfg = config.modules.hosts.common.networking;
 in {
-  options.modules.options.networking = {
+  options.modules.hosts.common.networking = {
     nameservers = mkOption {
       type = types.listOf types.str;
       default = [];

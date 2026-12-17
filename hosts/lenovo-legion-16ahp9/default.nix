@@ -1,3 +1,3 @@
 _: {
-  config.modules.desktop-settings.lenovo-legion.enable = true;
+  config.modules.programs.desktop-settings.lenovo-legion.enable = true;
 }

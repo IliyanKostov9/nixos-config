@@ -5,10 +5,11 @@
   ...
 }:
 with lib;
-with lib.types; let
-  cfg = config.modules.window-manager.sway;
+with lib.types;
+let
+  cfg = config.modules.programs.window-manager.sway;
 in {
-  options.modules.window-manager.sway = {
+  options.modules.programs.window-manager.sway = {
     enable = mkOption {
       type = bool;
       default = false;

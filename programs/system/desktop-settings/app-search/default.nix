@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.desktop-settings.app-search;
+with lib;
+let
+  cfg = config.modules.programs.desktop-settings.app-search;
 in {
-  options.modules.desktop-settings.app-search = {enable = mkEnableOption "app-search";};
+  options.modules.programs.desktop-settings.app-search = {enable = mkEnableOption "app-search";};
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [

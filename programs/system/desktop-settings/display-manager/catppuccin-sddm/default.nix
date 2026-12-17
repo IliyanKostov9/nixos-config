@@ -4,12 +4,13 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.desktop-settings.display-manager.catppuccin-sddm;
+with lib;
+let
+  cfg = config.modules.programs.desktop-settings.display-manager.catppuccin-sddm;
   flavor = "macchiato";
   accent = "flamingo";
 in {
-  options.modules.desktop-settings.display-manager.catppuccin-sddm = {enable = mkEnableOption "catppuccin-sddm";};
+  options.modules.programs.desktop-settings.display-manager.catppuccin-sddm = {enable = mkEnableOption "catppuccin-sddm";};
 
   config = mkIf cfg.enable {
     environment.systemPackages = [

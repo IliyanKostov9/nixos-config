@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.monitor;
+with lib;
+let
+  cfg = config.modules.programs.monitor;
 in {
-  options.modules.monitor = {enable = mkEnableOption "monitor";};
+  options.modules.programs.monitor = {enable = mkEnableOption "monitor";};
 
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [

@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.security.login;
+with lib;
+let
+  cfg = config.modules.programs.security.login;
 in {
-  options.modules.security.login = {enable = mkEnableOption "login";};
+  options.modules.programs.security.login = {enable = mkEnableOption "login";};
 
   config = mkIf cfg.enable {
     environment.shells = with pkgs; [zsh];

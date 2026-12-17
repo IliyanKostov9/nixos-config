@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.downloader.home-manager;
+with lib;
+let
+  cfg = config.modules.programs.downloader.home-manager;
 in {
-  options.modules.downloader.home-manager = {enable = mkEnableOption "home-manager";};
+  options.modules.programs.downloader.home-manager = {enable = mkEnableOption "home-manager";};
 
   config = mkIf cfg.enable {
     environment.systemPackages = [
