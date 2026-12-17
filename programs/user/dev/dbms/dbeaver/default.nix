@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.dbms.dbeaver;
+with lib;
+let
+  cfg = config.modules.programs.dev.dbms.dbeaver;
 in {
-  options.modules.dev.dbms.dbeaver = {enable = mkEnableOption "dbeaver";};
+  options.modules.programs.dev.dbms.dbeaver = {enable = mkEnableOption "dbeaver";};
 
   config = mkIf cfg.enable {
     home.packages = [

@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.langs.node;
+with lib;
+let
+  cfg = config.modules.programs.dev.langs.node;
 in {
-  options.modules.dev.langs.node = {enable = mkEnableOption "node";};
+  options.modules.programs.dev.langs.node = {enable = mkEnableOption "node";};
 
   config = mkIf cfg.enable {
     home.packages = [

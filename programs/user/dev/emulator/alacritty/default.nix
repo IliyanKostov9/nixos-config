@@ -5,9 +5,10 @@
   ...
 }:
 with lib;
-with lib.types; let
-  cfg = config.modules.dev.emulator.alacritty;
-  inherit (config.modules.preferences) fonts;
+with lib.types;
+let
+  cfg = config.modules.programs.dev.emulator.alacritty;
+  inherit (config.modules.programs.preferences) fonts;
   opacity = 1.0;
 
   scheduled-theme = {
@@ -22,7 +23,7 @@ with lib.types; let
     then light-theme
     else dark-theme;
 in {
-  options.modules.dev.emulator.alacritty = {
+  options.modules.programs.dev.emulator.alacritty = {
     enable = mkOption {
       type = bool;
       default = false;

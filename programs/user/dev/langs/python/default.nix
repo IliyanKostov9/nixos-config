@@ -5,10 +5,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.langs.python;
+with lib;
+let
+  cfg = config.modules.programs.dev.langs.python;
 in {
-  options.modules.dev.langs.python = {enable = mkEnableOption "python";};
+  options.modules.programs.dev.langs.python = {enable = mkEnableOption "python";};
 
   config = mkIf cfg.enable {
     home.packages = [

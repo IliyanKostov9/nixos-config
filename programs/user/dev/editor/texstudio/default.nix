@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.editor.texstudio;
+with lib;
+let
+  cfg = config.modules.programs.dev.editor.texstudio;
 in {
-  options.modules.dev.editor.texstudio = {enable = mkEnableOption "texstudio";};
+  options.modules.programs.dev.editor.texstudio = {enable = mkEnableOption "texstudio";};
 
   config = mkIf cfg.enable {
     home.packages = [

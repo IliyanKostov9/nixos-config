@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.langs.dotnet;
+with lib;
+let
+  cfg = config.modules.programs.dev.langs.dotnet;
 in {
-  options.modules.dev.langs.dotnet = {enable = mkEnableOption "dotnet";};
+  options.modules.programs.dev.langs.dotnet = {enable = mkEnableOption "dotnet";};
 
   config = mkIf cfg.enable {
     home.packages = [

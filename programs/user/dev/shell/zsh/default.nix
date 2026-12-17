@@ -5,9 +5,10 @@
   ...
 }:
 with lib;
-with lib.types; let
+with lib.types;
+let
   inherit (config.sops) secrets;
-  cfg = config.modules.dev.shell.zsh;
+  cfg = config.modules.programs.dev.shell.zsh;
 
   get-secret = {secret}:
     if secrets ? ${secret}
@@ -30,7 +31,7 @@ with lib.types; let
     '';
   };
 in {
-  options.modules.dev.shell.zsh = {
+  options.modules.programs.dev.shell.zsh = {
     enable = mkOption {
       type = bool;
       default = false;

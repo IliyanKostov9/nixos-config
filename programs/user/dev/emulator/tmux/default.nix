@@ -5,9 +5,10 @@
   ...
 }:
 with lib;
-with lib.types; let
-  cfg = config.modules.dev.emulator.tmux;
-  cfg-alacritty = config.modules.dev.emulator.alacritty;
+with lib.types;
+let
+  cfg = config.modules.programs.dev.emulator.tmux;
+  cfg-alacritty = config.modules.programs.dev.emulator.alacritty;
 
   inherit (import ../../../../../utils/get-current-time.nix {inherit pkgs lib;}) hour;
   status-bar-color =
@@ -20,7 +21,7 @@ with lib.types; let
       )
     else trace "> Scheduled is not enabled. Defaulting to dark theme status bar for tmux..." cfg-alacritty.dark-theme-hex;
 in {
-  options.modules.dev.emulator.tmux = {
+  options.modules.programs.dev.emulator.tmux = {
     enable = mkOption {
       type = bool;
       default = false;

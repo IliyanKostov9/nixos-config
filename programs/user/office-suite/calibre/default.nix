@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.office-suite.calibre;
+with lib;
+let
+  cfg = config.modules.programs.office-suite.calibre;
 in {
-  options.modules.office-suite.calibre = {enable = mkEnableOption "calibre";};
+  options.modules.programs.office-suite.calibre = {enable = mkEnableOption "calibre";};
 
   config = mkIf cfg.enable {
     home.packages = [

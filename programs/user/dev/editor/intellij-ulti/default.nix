@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.editor.intellij-ulti;
+with lib;
+let
+  cfg = config.modules.programs.dev.editor.intellij-ulti;
 in {
-  options.modules.dev.editor.intellij-ulti = {enable = mkEnableOption "intellij-ulti";};
+  options.modules.programs.dev.editor.intellij-ulti = {enable = mkEnableOption "intellij-ulti";};
 
   config = mkIf cfg.enable {
     home.packages = [

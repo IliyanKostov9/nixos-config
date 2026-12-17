@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.virtualisation.podman-tui;
+with lib;
+let
+  cfg = config.modules.programs.virtualisation.podman-tui;
 in {
-  options.modules.virtualisation.podman-tui = {enable = mkEnableOption "podman-tui";};
+  options.modules.programs.virtualisation.podman-tui = {enable = mkEnableOption "podman-tui";};
 
   config = mkIf cfg.enable {
     home.packages = [

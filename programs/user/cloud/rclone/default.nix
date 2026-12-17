@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.cloud.rclone;
+with lib;
+let
+  cfg = config.modules.programs.cloud.rclone;
 in {
-  options.modules.cloud.rclone = {enable = mkEnableOption "rclone";};
+  options.modules.programs.cloud.rclone = {enable = mkEnableOption "rclone";};
 
   config = mkIf cfg.enable {
     home.packages = [

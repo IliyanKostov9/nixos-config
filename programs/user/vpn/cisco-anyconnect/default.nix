@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.vpn.cisco-anyconnect;
+with lib;
+let
+  cfg = config.modules.programs.vpn.cisco-anyconnect;
 in {
-  options.modules.vpn.cisco-anyconnect = {enable = mkEnableOption "cisco-anyconnect";};
+  options.modules.programs.vpn.cisco-anyconnect = {enable = mkEnableOption "cisco-anyconnect";};
 
   config = mkIf cfg.enable {
     home.packages = [

@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.command-line.ggshield;
+with lib;
+let
+  cfg = config.modules.programs.dev.command-line.ggshield;
 in {
-  options.modules.dev.command-line.ggshield = {enable = mkEnableOption "ggshield";};
+  options.modules.programs.dev.command-line.ggshield = {enable = mkEnableOption "ggshield";};
 
   config = mkIf cfg.enable {
     home.packages = [

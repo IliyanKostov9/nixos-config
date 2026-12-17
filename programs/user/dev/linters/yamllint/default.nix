@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.linters.yamllint;
+with lib;
+let
+  cfg = config.modules.programs.dev.linters.yamllint;
 in {
-  options.modules.dev.linters.yamllint = {enable = mkEnableOption "yamllint";};
+  options.modules.programs.dev.linters.yamllint = {enable = mkEnableOption "yamllint";};
 
   config = mkIf cfg.enable {
     home.packages = [

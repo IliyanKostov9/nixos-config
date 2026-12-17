@@ -3,7 +3,7 @@
   config,
   ...
 }: let
-  terminal = config.modules.dev.emulator.default;
+  terminal = config.modules.programs.dev.emulator.default;
 in {
   imports = [
     ./i3wm
@@ -16,7 +16,7 @@ in {
     enable = true;
     theme = "dmenu";
     settings = {
-      font = "${config.modules.preferences.fonts.name}NerdFontMono-Regular";
+      font = "${config.modules.programs.preferences.fonts.name}NerdFontMono-Regular";
       location = "center";
       terminal = "${pkgs.${terminal}}/bin/${terminal}";
       show-icons = false;

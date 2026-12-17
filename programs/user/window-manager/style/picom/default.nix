@@ -2,7 +2,7 @@
   # pkill picom && picom -b
   services.picom = {
     # NOTE: Disable for Wayland, enable for X11
-    enable = !config.modules.window-manager.sway.enable;
+    enable = !config.modules.programs.window-manager.sway.enable;
     settings = {
       backend = "glx";
       active-opacity = 1.0;

@@ -6,10 +6,11 @@
 }:
 with lib;
 with lib.types;
-with config.modules.preferences; let
-  cfg = config.modules.utils.gtk;
+with config.modules.programs.preferences;
+let
+  cfg = config.modules.programs.utils.gtk;
 in rec {
-  options.modules.utils.gtk = {
+  options.modules.programs.utils.gtk = {
     themeName = mkOption {
       type = str;
       default = "Adwaita:dark";

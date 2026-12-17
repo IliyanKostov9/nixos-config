@@ -5,8 +5,9 @@
   ...
 }:
 with lib;
-with lib.types; let
-  cfg = config.modules.browsers.librewolf;
+with lib.types;
+let
+  cfg = config.modules.programs.browsers.librewolf;
 
   settings = import ./about-config/settings;
   search = {
@@ -57,7 +58,7 @@ with lib.types; let
     };
   };
 in {
-  options.modules.browsers.librewolf = {
+  options.modules.programs.browsers.librewolf = {
     enable = mkOption {
       type = bool;
       default = false;

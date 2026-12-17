@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.rdp.citrix;
+with lib;
+let
+  cfg = config.modules.programs.rdp.citrix;
 in {
-  options.modules.rdp.citrix = {enable = mkEnableOption "citrix";};
+  options.modules.programs.rdp.citrix = {enable = mkEnableOption "citrix";};
 
   config = mkIf cfg.enable {
     home.packages =

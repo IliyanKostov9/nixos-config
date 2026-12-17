@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.build-tools.maven;
+with lib;
+let
+  cfg = config.modules.programs.dev.build-tools.maven;
 in {
-  options.modules.dev.build-tools.maven = {enable = mkEnableOption "maven";};
+  options.modules.programs.dev.build-tools.maven = {enable = mkEnableOption "maven";};
 
   config = mkIf cfg.enable {
     home.packages = [

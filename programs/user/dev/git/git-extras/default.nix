@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.git.git-extras;
+with lib;
+let
+  cfg = config.modules.programs.dev.git.git-extras;
 in {
-  options.modules.dev.git.git-extras = {enable = mkEnableOption "git-extras";};
+  options.modules.programs.dev.git.git-extras = {enable = mkEnableOption "git-extras";};
 
   config = mkIf cfg.enable {
     home.packages = [

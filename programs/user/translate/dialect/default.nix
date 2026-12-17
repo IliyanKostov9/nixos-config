@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.translate.dialect;
+with lib;
+let
+  cfg = config.modules.programs.translate.dialect;
 in {
-  options.modules.translate.dialect = {enable = mkEnableOption "dialect";};
+  options.modules.programs.translate.dialect = {enable = mkEnableOption "dialect";};
 
   config = mkIf cfg.enable {
     home.packages = [

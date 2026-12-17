@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.dev.container.k8s;
+with lib;
+let
+  cfg = config.modules.programs.dev.container.k8s;
 in {
-  options.modules.dev.container.k8s = {enable = mkEnableOption "k8s";};
+  options.modules.programs.dev.container.k8s = {enable = mkEnableOption "k8s";};
 
   config = mkIf cfg.enable {
     home.packages = with pkgs; [

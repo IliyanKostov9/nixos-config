@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.media.obs-studio;
+with lib;
+let
+  cfg = config.modules.programs.media.obs-studio;
 in {
-  options.modules.media.obs-studio = {enable = mkEnableOption "obs-studio";};
+  options.modules.programs.media.obs-studio = {enable = mkEnableOption "obs-studio";};
 
   config = mkIf cfg.enable {
     home.packages = [

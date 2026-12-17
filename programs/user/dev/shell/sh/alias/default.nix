@@ -5,7 +5,8 @@
   ...
 }:
 with lib;
-with config.modules.dev.shell; let
+with config.modules.programs.dev.shell;
+let
   fzf-search = pkgs.writeShellApplication {
     name = "fzf-search";
     runtimeInputs = with pkgs; [fzf bat tree];

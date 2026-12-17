@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.gpu.nixgl;
+with lib;
+let
+  cfg = config.modules.programs.gpu.nixgl;
 in {
-  options.modules.gpu.nixgl = {enable = mkEnableOption "nixgl";};
+  options.modules.programs.gpu.nixgl = {enable = mkEnableOption "nixgl";};
 
   config = mkIf cfg.enable {
     home.packages = [
@@ -25,4 +26,3 @@ in {
 # libGL error: failed to load driver: i965
 # libGL error: unable to load driver: swrast_dri.so
 # libGL error: failed to load driver: swrast
-

@@ -5,10 +5,11 @@
   ...
 }:
 with lib;
-with lib.types; let
-  cfg = config.modules.dev.editor.neovim;
+with lib.types;
+let
+  cfg = config.modules.programs.dev.editor.neovim;
 in {
-  options.modules.dev.editor.neovim = {
+  options.modules.programs.dev.editor.neovim = {
     enable = mkOption {
       type = bool;
       default = false;

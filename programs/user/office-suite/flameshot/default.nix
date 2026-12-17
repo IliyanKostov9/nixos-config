@@ -4,10 +4,11 @@
   config,
   ...
 }:
-with lib; let
-  cfg = config.modules.office-suite.flameshot;
+with lib;
+let
+  cfg = config.modules.programs.office-suite.flameshot;
 in {
-  options.modules.office-suite.flameshot = {enable = mkEnableOption "flameshot";};
+  options.modules.programs.office-suite.flameshot = {enable = mkEnableOption "flameshot";};
 
   config = mkIf cfg.enable {
     services.flameshot = {

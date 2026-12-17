@@ -4,8 +4,9 @@
   user,
   ...
 }:
-with lib; let
-  cfg = config.modules.office-suite.syncthing;
+with lib;
+let
+  cfg = config.modules.programs.office-suite.syncthing;
   syncthingRootDir = "/home/${user}/Documents/Syncthing";
   versioningTrashNoCleanup = {
     type = "trashcan";
@@ -13,7 +14,7 @@ with lib; let
     params.cleanoutDays = "0";
   };
 in {
-  options.modules.office-suite.syncthing = {enable = mkEnableOption "syncthing";};
+  options.modules.programs.office-suite.syncthing = {enable = mkEnableOption "syncthing";};
 
   config = mkIf cfg.enable {
     services.syncthing = {

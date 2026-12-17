@@ -1,5 +1,5 @@
 {config, ...}: let
-  cfg = config.modules.window-manager;
+  cfg = config.modules.programs.window-manager;
   keyboard-driver =
     if cfg.sway.enable
     then "sway"

@@ -16,7 +16,7 @@ in {
     ../../programs/user
   ];
 
-  config.modules = {
+  config.modules.programs = {
     window-manager.sway = {
       enable = true;
       enable-laptop-display = false;
