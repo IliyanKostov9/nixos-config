@@ -33,6 +33,7 @@ in {
           PCIE_ASPM_ON_BAT = "powersupersave";
           USB_AUTOSUSPEND = 1;
           SOUND_POWER_SAVE_ON_BAT = 10;
+          STOP_CHARGE_THRESH_BAT1 = 1;
         };
       };
     };
