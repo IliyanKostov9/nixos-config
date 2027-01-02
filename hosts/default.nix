@@ -20,7 +20,7 @@ with lib; {
     hosts.common = {
       users.defaultShell = "zsh";
       boot = {
-        kernel = "7_3";
+        kernel = "7_4";
         enableSecureBoot = true;
       };
       power-saver.enable = true;
